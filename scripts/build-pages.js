@@ -19,7 +19,7 @@ if (fs.existsSync(OUTPUT)) fs.rmSync(OUTPUT, { recursive: true, force: true });
 fs.mkdirSync(OUTPUT, { recursive: true });
 
 // Copy the public reader, admin editor, Supabase browser client, and installable app files.
-["index.html", "admin.html", "styles.css", "admin.css", "app.js", "admin.js", "supabase-client.js", "supabase-config.js", "manifest.json", "service-worker.js"].forEach(copyItem);
+["index.html", "admin.html", "styles.css", "admin.css", "app.js", "admin.js", "supabase-client.js", "supabase-config.js", "manifest.json", "service-worker.js", "icons"].forEach(copyItem);
 
 // Publish only the full Bible translations needed by the in-app offline reader.
 ["bible.json", "asv.json", "bsb.json", "msb.json", "kjv.json", "net.json", "easy.json", "isv.json", "asvbt.json", "bbe.json"].forEach(file => copyItem(path.join("data", file)));

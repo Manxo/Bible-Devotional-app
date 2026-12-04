@@ -1,0 +1,2 @@
+Publishable key: sb_publishable_VOiibxLkJ4aug-ec4-_VEw_SWEy9swm
+Project URL: https://ybeeneghqxidshftlxhg.supabase.co/rest/v1/

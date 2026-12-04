@@ -304,6 +304,29 @@ document.getElementById("versionSelect").addEventListener("change", event => {
 document.getElementById("settingsOpen").addEventListener("click", () => document.getElementById("settingsDialog").showModal());
 document.getElementById("settingsClose").addEventListener("click", () => document.getElementById("settingsDialog").close());
 document.getElementById("settingsDialog").addEventListener("click", event => { if (event.target === event.currentTarget) event.currentTarget.close(); });
+// Offer the browser's native install prompt when it is available on this device.
+let pendingInstallPrompt = null;
+const installButton = document.getElementById("installApp");
+const installHelp = document.getElementById("installHelp");
+const isStandaloneApp = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+if (isStandaloneApp()) installHelp.textContent = "Daily Moriah is installed on this device.";
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault(); pendingInstallPrompt = event; installButton.hidden = false;
+  installHelp.textContent = "Install Daily Moriah for an app-style view and easy access from your Home Screen.";
+});
+installButton.addEventListener("click", async () => {
+  if (!pendingInstallPrompt) return showToast("Open your browser menu and choose Add to Home Screen.");
+  pendingInstallPrompt.prompt();
+  const choice = await pendingInstallPrompt.userChoice;
+  if (choice.outcome === "accepted") installHelp.textContent = "Daily Moriah is being added to your device.";
+  pendingInstallPrompt = null; installButton.hidden = true;
+});
+window.addEventListener("appinstalled", () => {
+  installButton.hidden = true; installHelp.textContent = "Daily Moriah is installed on this device.";
+});
+// Give iPhone and iPad users the Safari Home Screen steps when no native prompt exists.
+const isAppleTouchDevice = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+if (isAppleTouchDevice && !isStandaloneApp()) installHelp.textContent = "In Safari, tap Share, then choose Add to Home Screen to install Daily Moriah.";
 document.getElementById("themeToggle").addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 document.querySelectorAll('input[name="dailyVerseMode"]').forEach(input => {
   input.checked = input.value === dailyVerseMode;

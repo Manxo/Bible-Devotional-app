@@ -3,8 +3,8 @@
 <head>
   <base href="./">
   <!-- Set responsive viewport, page color, and description for browsers and install prompts. -->
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111111"><meta name="description" content="A quiet place for a daily Bible devotional, reflection, and prayer.">
-  <title>Daily Moriah — Devotional</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111111"><meta name="description" content="A quiet place for a daily Bible devotional, reflection, and prayer."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moriah"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Daily Moriah — Devotional</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app-shell">
@@ -44,12 +44,17 @@
         <p id="themeDescription">Dark theme is active.</p>
         <button class="secondary-button" id="themeToggle" type="button">Switch to light theme</button>
       </section>
+      <section class="settings-section" aria-labelledby="installHeading">
+        <h2 id="installHeading">Use on your phone</h2>
+        <p id="installHelp">Add Daily Moriah to your Home Screen from your browser menu for an app-style view and offline reading.</p>
+        <button class="secondary-button" id="installApp" type="button" hidden>Install Daily Moriah</button>
+      </section>
     </dialog>
     <!-- Announce short results such as copied or saved to screen readers. -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
   <!-- Version the application script so browsers replace older cached reader and settings code. -->
-  <script src="supabase-config.js"></script><script src="supabase-client.js"></script><script src="app.js?v=18"></script>
+  <script src="supabase-config.js"></script><script src="supabase-client.js"></script><script src="app.js?v=19"></script>
 </body>
 </html>
 

@@ -70,7 +70,7 @@ Replace `OWNER` and `REPOSITORY` with the actual GitHub account/organization and
 
 ## 6. Publish with GitHub Pages
 
-This project includes `.github/workflows/deploy-pages.yml`. When a commit is pushed to `main` or `master`, GitHub Actions builds the static site and deploys the resulting `dist/` folder. It copies the reader, admin page, browser Supabase client, and ten Bible JSON files. It leaves out Node server code, database migration files, the old JSON devotional snapshot, source archives, and the demo video.
+This project includes `.github/workflows/deploy-pages.yml`. When a commit is pushed to `main` or `master`, GitHub Actions builds the static site and deploys the resulting `dist/` folder. It copies the reader, admin page, browser Supabase client, PWA manifest and icons, and ten Bible JSON files. It leaves out Node server code, database migration files, the old JSON devotional snapshot, source archives, and the demo video.
 
 1. Push the project to a GitHub repository.
 2. If your default branch is neither `main` nor `master`, edit the workflow's `branches` list to match it.
@@ -78,6 +78,7 @@ This project includes `.github/workflows/deploy-pages.yml`. When a commit is pus
 4. Under **Build and deployment → Source**, choose **GitHub Actions**.
 5. Push a commit to the selected branch, then follow its deployment in the **Actions** tab.
 6. Open the Pages URL shown by the deployment. The public reader is the root page; the admin editor is `/admin.html`.
+7. On Android, open the reader in Chrome and use the **Install Daily Moriah** option in Settings (or the browser's install prompt). On iPhone/iPad, open it in Safari, tap **Share → Add to Home Screen**. Open the new Home Screen icon once while online so the app shell and complete Bible files can be cached.
 
 No Supabase secret is needed in GitHub Actions. The workflow only assembles and publishes static files. The Supabase URL and publishable key are supplied through `supabase-config.js`.
 
@@ -104,6 +105,7 @@ Bible JSON files are independent of devotional records and remain local/offline.
 
 - **Online reader:** the browser fetches current readings and fallback verse rows directly from Supabase.
 - **Offline reader:** the last successful reading response is saved in browser storage. The app shell and Bible text are cached by the service worker. A new browser or cleared site data needs one successful online load before readings are available offline.
+- **Install:** after opening the app online, users can add it to the mobile Home Screen. It then opens in its own app-style window. Installation is offered by compatible browsers; iPhone/iPad users can use Safari's **Share → Add to Home Screen** menu.
 - **Admin changes:** sign-in, save, and delete require an internet connection. RLS checks every database write.
 - **Admin session:** Supabase Auth tokens are stored in that browser's local storage and refreshed by the client. Sign out on shared devices. The database still enforces permissions if someone edits the page or makes their own API request.
 

@@ -1,10 +1,10 @@
 // Cache the static app shell and complete bundled Bible files for offline use.
-const CACHE_NAME = "daily-moriah-v21";
+const CACHE_NAME = "daily-moriah-v22";
 const APP_FILES = [
-  "./", "./index.html", "./styles.css", "./app.js?v=18", "./admin.html", "./admin.css", "./admin.js",
+  "./", "./index.html", "./styles.css", "./app.js?v=19", "./admin.html", "./admin.css", "./admin.js",
   "./supabase-config.js", "./supabase-client.js", "./manifest.json", "./data/bible.json", "./data/asv.json",
   "./data/bsb.json", "./data/msb.json", "./data/kjv.json", "./data/net.json", "./data/easy.json",
-  "./data/isv.json", "./data/asvbt.json", "./data/bbe.json"
+  "./data/isv.json", "./data/asvbt.json", "./data/bbe.json", "./icons/icon-180.png", "./icons/icon-192.png", "./icons/icon-512.png"
 ];
 // Resolve every cached file relative to this app's GitHub Pages project folder.
 const APP_BASE = new URL("./", self.registration.scope);

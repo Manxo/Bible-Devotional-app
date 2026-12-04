@@ -9,6 +9,7 @@ The production app is static: **GitHub Pages serves the files, and the browser t
 - **Browser app:** plain HTML, CSS, and JavaScript. No frontend framework or install step.
 - **Hosting:** GitHub Pages serves the app files from the `dist/` folder made by the Pages workflow.
 - **Database and sign-in:** Supabase Postgres, REST Data API, and Auth. The browser uses the public publishable key, and row-level security (RLS) protects database access.
+- **Progressive web app:** `manifest.json`, app icons, and a service worker let mobile users add Daily Moriah to their Home Screen and use its app-style window.
 - **Offline Bible:** complete Bible JSON files in `data/`. The Pages build includes all ten translations, and the service worker downloads them for offline use.
 - **Offline readings:** after a successful online fetch, the app stores readings in browser storage and the service worker caches the app shell. Cached readings can be shown offline; new or changed readings need a connection.
 - **Local preview:** `npm start` runs a tiny Node static-file server. It is only for local preview; it is not part of the production app/API.
@@ -26,6 +27,7 @@ The production app is static: **GitHub Pages serves the files, and the browser t
 | `server.js` | Local-only static preview server. No API or Supabase secrets run here. |
 | `service-worker.js` | App and Bible offline caching within the site folder. |
 | `manifest.json` | Installable app name, colors, and relative start path. |
+| `icons/` | 180, 192, and 512 pixel app icons for iOS and Android install surfaces. |
 | `data/*.json` | Complete Bible files used by the local Bible reader. |
 | `data/BIBLE-LICENSE.md` | Notes about included Bible text resources and attribution. |
 | `data/devotionals.json` | Old JSON data snapshot for reference only; not the live database. |

@@ -27,7 +27,7 @@ jobs:
       - name: Set up Pages metadata
         uses: actions/configure-pages@v5
       - name: Prepare static app files
-        run: node scripts/build-pages.js
+        run: npm run build:pages
       - name: Upload the Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

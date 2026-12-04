@@ -3,5 +3,5 @@
   "version": "1.0.0",
   "private": true,
   "description": "A GitHub Pages-ready offline-friendly devotional app with Supabase-backed management.",
-  "scripts": { "start": "node server.js", "build:pages": "node scripts/build-pages.js" }
+  "scripts": { "start": "node server.js", "build:pages": "node scripts/generate-pwa-icons.js && node scripts/build-pages.js" }
 }
