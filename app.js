@@ -12,12 +12,26 @@ let dailyVerseMode = ["whole", "psalms"].includes(localStorage.getItem("daily-mo
 // Keep the expensive list of verses ready after the Bible has loaded instead of rebuilding it on each render.
 const dailyVersePools = Object.create(null);
 // List only full offline translations bundled with the app and offered by both readers.
-const BIBLE_VERSIONS = ["WEB", "ASV", "BSB", "MSB", "KJV", "NET", "EASY", "ISV", "ASVBT", "BBE"];
+const BIBLE_VERSIONS = ["WEB", "ASV", "BSB", "MSB", "KJV", "NET", "EASY", "ISV", "ASVBT", "BBE", "MLV", "GREAT", "MKJV", "LOGOS", "KJVLITE", "NET2", "NET2006"];
+// Add newly converted local translations to both public and in-reader version menus.
+const ADDED_BIBLE_OPTIONS = [
+  ["MLV", "MLV · Modern Literal Version"], ["GREAT", "Great Bible · 1539"],
+  ["MKJV", "MKJV · Modern King James Version"], ["LOGOS", "Logos Bible"],
+  ["KJVLITE", "KJV Lite · King James Version"], ["NET2", "NET Bible 2.0"],
+  ["NET2006", "NET Bible · 2006 text"]
+];
+["versionSelect", "readerVersion"].forEach(selectId => {
+  const selector = document.getElementById(selectId);
+  ADDED_BIBLE_OPTIONS.forEach(([code, label]) => {
+    if (selector.querySelector(`option[value="${code}"]`)) return;
+    const option = document.createElement("option"); option.value = code; option.textContent = label; selector.appendChild(option);
+  });
+});
 
 // Show a brief, accessible status message without interrupting reading.
 function showToast(message) { toast.textContent = message; toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2400); }
 // Add the required translation abbreviation after quotations that need visible attribution.
-function bibleAttributionTag(versionCode) { return ["NET", "ISV"].includes(versionCode) ? ` (${versionCode})` : ""; }
+function bibleAttributionTag(versionCode) { return ["EASY", "ISV", "MLV", "GREAT", "MKJV", "LOGOS", "KJVLITE", "NET", "NET2", "NET2006"].includes(versionCode) ? ` (${versionCode})` : ""; }
 // Format local dates as YYYY-MM-DD without UTC timezone shifts.
 function localDateString(date = new Date()) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`; }
 // Escape user-authored JSON text before placing it in HTML markup.
@@ -42,7 +56,7 @@ function dailyVerseFor(dateString, versionCode = document.getElementById("versio
     .flatMap(book => book.chapters.flatMap(chapter => chapter.verses.map(verse => ({
       reference: `${book.name} ${chapter.number}:${verse.label}`,
       text: cleanBibleText(verse.text),
-    }))));
+    })))).filter(verse => verse.text);
   const bibleVerses = dailyVersePools[versionCode][dailyVerseMode] || [];
   const savedVerses = database.dailyVerses.filter(verse => dailyVerseMode !== "psalms" || /^psalms?\s/i.test(verse.reference || ""));
   const collection = bibleVerses.length ? bibleVerses : savedVerses;
@@ -205,7 +219,7 @@ function renderBibleReader(reference) {
       attributionLink.href = bible.attributionUrl;
       attributionLink.target = "_blank";
       attributionLink.rel = "noopener noreferrer";
-      attributionLink.textContent = ["NET", "ISV"].includes(bible.abbreviation) ? `${bible.abbreviation} copyright and permissions` : "Source";
+      attributionLink.textContent = ["NET", "NET2", "NET2006", "ISV", "MLV", "GREAT", "MKJV", "LOGOS", "KJVLITE", "EASY"].includes(bible.abbreviation) ? `${bible.abbreviation} copyright and permissions` : "Source";
       note.append(" ", attributionLink);
     }
     if (bible.note) note.append(document.createTextNode(` ${bible.note}`));

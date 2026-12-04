@@ -22,7 +22,7 @@ fs.mkdirSync(OUTPUT, { recursive: true });
 ["index.html", "admin.html", "styles.css", "admin.css", "app.js", "admin.js", "supabase-client.js", "supabase-config.js", "manifest.json", "service-worker.js", "icons"].forEach(copyItem);
 
 // Publish only the full Bible translations needed by the in-app offline reader.
-["bible.json", "asv.json", "bsb.json", "msb.json", "kjv.json", "net.json", "easy.json", "isv.json", "asvbt.json", "bbe.json"].forEach(file => copyItem(path.join("data", file)));
+["bible.json", "asv.json", "bsb.json", "msb.json", "kjv.json", "net.json", "easy.json", "isv.json", "asvbt.json", "bbe.json", "mlv.json", "great.json", "mkjv.json", "logos.json", "kjvlite.json", "net2.json", "net2006.json"].forEach(file => copyItem(path.join("data", file)));
 
 // Prevent GitHub Pages from applying Jekyll processing to the copied files.
 fs.writeFileSync(path.join(OUTPUT, ".nojekyll"), "");

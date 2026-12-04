@@ -6,3 +6,10 @@
 /* Give the sign-in screen a compact, phone-friendly layout above the protected editor. */
 .admin-header-actions { display:flex; align-items:center; gap:12px; }.login-panel { width:min(100%,480px); margin:clamp(30px,8vh,80px) auto; }.login-panel h1 { margin:4px 0 8px; font-size:clamp(1.7rem,6vw,2.2rem); }.login-panel form { display:grid; gap:10px; margin-top:22px; }.login-panel form label { font-weight:650; }.login-panel form input { width:100%; padding:12px; border:1px solid var(--line); border-radius:9px; background:var(--bg); color:var(--text); font:inherit; }.login-panel form button { justify-self:start; margin-top:6px; }.login-panel .save-status { margin-bottom:0; }
 @media (max-width:480px) { .admin-header-actions { gap:7px; }.admin-header-actions .secondary-button { min-height:36px; padding:6px 9px; }.admin-link { font-size:.82rem; } }
+/* Keep block reordering controls large enough to tap without crowding the remove action. */
+.block-card-controls { display:flex; align-items:center; gap:5px; }
+.move-block { min-width:36px; min-height:36px; border:1px solid var(--line); border-radius:8px; background:var(--surface-raised); color:var(--text); font:inherit; font-size:1.1rem; }
+.move-block:disabled { opacity:.38; cursor:not-allowed; }
+.move-block:focus-visible,.remove-block:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.block-card-controls .remove-block { min-height:36px; padding:0 7px; }
+@media (max-width:480px) { .block-card-controls { gap:3px; }.move-block { min-width:40px; min-height:40px; }.block-card-controls .remove-block { min-height:40px; } }

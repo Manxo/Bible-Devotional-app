@@ -23,12 +23,35 @@ function renderLocalPassages() {
     row.append(label, remove); list.appendChild(row);
   });
 }
+// Keep move controls enabled only when a block has a neighboring position.
+function updateBlockOrderControls() {
+  const cards = [...blocksEditor.querySelectorAll(".block-card")];
+  cards.forEach((card, index) => {
+    card.querySelector("[data-move='up']").disabled = index === 0;
+    card.querySelector("[data-move='down']").disabled = index === cards.length - 1;
+    card.setAttribute("aria-label", `${card.dataset.label} ${index + 1} of ${cards.length}`);
+  });
+}
+// Move a whole paragraph, heading, or list while leaving its text and references intact.
+function moveBlock(card, direction) {
+  const neighbor = direction === "up" ? card.previousElementSibling : card.nextElementSibling;
+  if (!neighbor) return;
+  if (direction === "up") blocksEditor.insertBefore(card, neighbor);
+  else blocksEditor.insertBefore(neighbor, card);
+  updateBlockOrderControls();
+  setStatus(`${card.dataset.label} moved ${direction}.`);
+}
 // Create one editable content block from its saved content and type.
 function addBlock(type = "paragraph", value = "") {
   const card = document.createElement("section"); card.className = "block-card"; card.dataset.type = type;
   const label = { paragraph: "Paragraph", heading: "Heading", bullets: "Bullet list", numbered: "Numbered list" }[type];
-  const header = document.createElement("div"); header.className = "block-card-head"; header.innerHTML = `<span>${label}</span><button type="button" class="remove-block" aria-label="Remove ${label.toLowerCase()}">Remove</button>`;
-  header.querySelector("button").addEventListener("click", () => card.remove()); card.appendChild(header);
+  card.dataset.label = label;
+  const header = document.createElement("div"); header.className = "block-card-head";
+  header.innerHTML = `<span>${label}</span><div class="block-card-controls"><button type="button" class="move-block" data-move="up" aria-label="Move ${label.toLowerCase()} up" title="Move up">↑</button><button type="button" class="move-block" data-move="down" aria-label="Move ${label.toLowerCase()} down" title="Move down">↓</button><button type="button" class="remove-block" aria-label="Remove ${label.toLowerCase()}">Remove</button></div>`;
+  header.querySelector("[data-move='up']").addEventListener("click", () => moveBlock(card, "up"));
+  header.querySelector("[data-move='down']").addEventListener("click", () => moveBlock(card, "down"));
+  header.querySelector(".remove-block").addEventListener("click", () => { card.remove(); updateBlockOrderControls(); });
+  card.appendChild(header);
   if (type === "bullets" || type === "numbered") {
     const listItems = Array.isArray(value) ? value : String(value || "").split("\n").filter(Boolean);
     const area = document.createElement("textarea"); area.rows = Math.max(3, listItems.length); area.dataset.field = "items"; area.placeholder = "One list item per line"; area.value = listItems.join("\n"); card.appendChild(area);
@@ -38,6 +61,7 @@ function addBlock(type = "paragraph", value = "") {
   // Track the most recently selected paragraph or list item for citation insertion.
   card.querySelectorAll("textarea").forEach(area => area.addEventListener("focus", () => { lastTextArea = area; }));
   blocksEditor.appendChild(card);
+  updateBlockOrderControls();
 }
 // Replace the selectable entry list with dates currently stored in Supabase.
 function refreshPicker(selectedDate = "") {

@@ -1,6 +1,6 @@
 # Daily Moriah
 
-Daily Moriah is an installable, mobile-friendly Bible devotional web app. Readers can choose a date and one of ten complete offline Bible versions, read the daily passage and devotional, listen to the text, share content, and open Bible references in the in-app Bible reader. Admins use a protected page to manage dated readings.
+Daily Moriah is an installable, mobile-friendly Bible devotional web app. Readers can choose a date and one of seventeen complete offline Bible versions, read the daily passage and devotional, listen to the text, share content, and open Bible references in the in-app Bible reader. Admins use a protected page to manage dated readings.
 
 The production app is static: **GitHub Pages serves the files, and the browser talks directly to Supabase.** GitHub Pages does not run the Node server. For the full setup, follow [SUPABASE_SETUP.md](SUPABASE_SETUP.md).
 
@@ -10,7 +10,7 @@ The production app is static: **GitHub Pages serves the files, and the browser t
 - **Hosting:** GitHub Pages serves the app files from the `dist/` folder made by the Pages workflow.
 - **Database and sign-in:** Supabase Postgres, REST Data API, and Auth. The browser uses the public publishable key, and row-level security (RLS) protects database access.
 - **Progressive web app:** `manifest.json`, app icons, and a service worker let mobile users add Daily Moriah to their Home Screen and use its app-style window.
-- **Offline Bible:** complete Bible JSON files in `data/`. The Pages build includes all ten translations, and the service worker downloads them for offline use.
+- **Offline Bible:** complete Bible JSON files in `data/`. The Pages build includes all seventeen translations, and the service worker downloads them for offline use.
 - **Offline readings:** after a successful online fetch, the app stores readings in browser storage and the service worker caches the app shell. Cached readings can be shown offline; new or changed readings need a connection.
 - **Local preview:** `npm start` runs a tiny Node static-file server. It is only for local preview; it is not part of the production app/API.
 
@@ -67,19 +67,19 @@ Admin Auth sessions live in that browser's local storage. Use a trusted admin de
 
 ## Devotional record shape
 
-Each row in `public.devotionals` has a unique `reading_date`. Saving for a date that already exists replaces that date's row. The explanation is an ordered JSON array called `blocks` with `paragraph`, `heading`, `bullets`, and `numbered` types. The row also holds the passage, local passage references, prayer, and food-for-thought verse.
+Each row in `public.devotionals` has a unique `reading_date`. Saving for a date that already exists replaces that date's row. The explanation is an ordered JSON array called `blocks` with `paragraph`, `heading`, `bullets`, and `numbered` types. Admins can move any block up or down in the editor; the order shown there is saved and displayed to readers. The row also holds the passage, local passage references, prayer, and food-for-thought verse.
 
 Admin-authored text is escaped before display. Inline Bible references use the `[[Book chapter:verse]]` format created by the editor.
 
 ## Offline behavior
 
-On the first successful online visit, the service worker caches app files and all ten Bible versions. Supabase readings are fetched online and retained by the browser; if a later request fails, the app displays its last saved response. A fresh browser or cleared site storage needs to connect once to fetch readings. Admin sign-in, reading updates, and deletes require an internet connection.
+On the first successful online visit, the service worker caches app files and all seventeen Bible versions. Supabase readings are fetched online and retained by the browser; if a later request fails, the app displays its last saved response. A fresh browser or cleared site storage needs to connect once to fetch readings. Admin sign-in, reading updates, and deletes require an internet connection.
 
 When a static file changes, increment `CACHE_NAME` in `service-worker.js` and the app.js query version in `index.html`/service worker as needed, so installed copies refresh.
 
 ## Adding or changing a Bible version
 
-Only offer a version if its complete text resource is bundled. Update the selector in `index.html`, `BIBLE_VERSIONS` in `app.js`, the precache list in `service-worker.js`, the copy list in `scripts/build-pages.js`, and license notes in `data/BIBLE-LICENSE.md`.
+Only offer a version if its complete text resource is bundled. Update the base selector in `index.html` or dynamic options in `app.js`, `BIBLE_VERSIONS` in `app.js`, the precache list in `service-worker.js`, the copy list in `scripts/build-pages.js`, and license notes in `data/BIBLE-LICENSE.md`. Convert supplied MyBible SQLite files with `node scripts/convert-mybible-resources.js`.
 
 ## Updating the database
 

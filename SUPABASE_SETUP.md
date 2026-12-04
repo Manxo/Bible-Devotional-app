@@ -70,7 +70,7 @@ Replace `OWNER` and `REPOSITORY` with the actual GitHub account/organization and
 
 ## 6. Publish with GitHub Pages
 
-This project includes `.github/workflows/deploy-pages.yml`. When a commit is pushed to `main` or `master`, GitHub Actions builds the static site and deploys the resulting `dist/` folder. It copies the reader, admin page, browser Supabase client, PWA manifest and icons, and ten Bible JSON files. It leaves out Node server code, database migration files, the old JSON devotional snapshot, source archives, and the demo video.
+This project includes `.github/workflows/deploy-pages.yml`. When a commit is pushed to `main` or `master`, GitHub Actions builds the static site and deploys the resulting `dist/` folder. It copies the reader, admin page, browser Supabase client, PWA manifest and icons, and seventeen Bible JSON files. It leaves out Node server code, database migration files, the old JSON devotional snapshot, source archives, and the demo video.
 
 1. Push the project to a GitHub repository.
 2. If your default branch is neither `main` nor `master`, edit the workflow's `branches` list to match it.
