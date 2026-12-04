@@ -1,0 +1,37 @@
+# Build the static app and publish it to GitHub Pages after changes reach the default branch.
+name: Deploy Daily Moriah to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v6
+      - name: Set up Pages metadata
+        uses: actions/configure-pages@v5
+      - name: Prepare static app files
+        run: node scripts/build-pages.js
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - name: Publish the app
+        id: deployment
+        uses: actions/deploy-pages@v4

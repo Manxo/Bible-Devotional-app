@@ -1,0 +1,104 @@
+{
+  "devotionals": [
+    {
+      "date": "2026-12-03",
+      "title": "Unlocking the supernatural power of God",
+      "passageReference": "1 Kings 18:30-40",
+      "passageVersion": "NKJV",
+      "passageText": "Elijah repaired the altar of the Lord that had been torn down. (1 Kings 18:30)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "On Mount Carmel, Elijah invited the people to return their attention to God. He repaired the broken altar, prayed with trust, and waited. The answer came in a way everyone could see, reminding the people that God had not forgotten them."
+        },
+        {
+          "type": "paragraph",
+          "text": "Elijah’s story invites us to listen, act with courage, and keep praying when the answer takes time. Faith is not a promise that life will always go as we expect; it is a reason to keep seeking God and doing what is good, even when the next step feels uncertain."
+        },
+        {
+          "type": "heading",
+          "text": "A moment to reflect"
+        },
+        {
+          "type": "paragraph",
+          "text": "Where could you make room for patience, honesty, or hope today? Choose one small action that reflects the kind of person you want to become, and ask someone you trust for support when you need it."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Listen before you act.",
+            "Keep going when something takes time.",
+            "Ask someone you trust for support."
+          ]
+        }
+      ],
+      "localPassages": [],
+      "prayer": "God, help me grow in patience, courage, and hope. Guide me to do what is good today. Amen.",
+      "foodForThought": {
+        "text": "Be still, and know that I am God.",
+        "reference": "Psalm 46:10",
+        "version": "NKJV"
+      },
+      "id": "2026-12-03"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Test day 4",
+      "passageReference": "John 3:16",
+      "passageVersion": "WEB",
+      "passageText": "God so love the world - John 3:16",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "God so love the world  (John 3:16)\nhfhfhfhf [[Romans 3:3]]\nfnfnfnfnf [[Exodus 6:6]]"
+        },
+        {
+          "type": "numbered",
+          "items": [
+            "Love Good back",
+            "Love your neighbor",
+            "Love everyone"
+          ]
+        }
+      ],
+      "localPassages": [],
+      "prayer": "Help me to love, Lord.",
+      "foodForThought": {
+        "text": "Love is the greatest",
+        "reference": "Psalms 27:1",
+        "version": "WEB"
+      },
+      "id": "2026-12-04"
+    }
+  ],
+  "dailyVerses": [
+    {
+      "text": "Be still, and know that I am God.",
+      "reference": "Psalm 46:10"
+    },
+    {
+      "text": "The Lord is my shepherd; I shall not want.",
+      "reference": "Psalm 23:1"
+    },
+    {
+      "text": "I can do all things through Christ who strengthens me.",
+      "reference": "Philippians 4:13"
+    },
+    {
+      "text": "Trust in the Lord with all your heart.",
+      "reference": "Proverbs 3:5"
+    },
+    {
+      "text": "The Lord is good to all.",
+      "reference": "Psalm 145:9"
+    },
+    {
+      "text": "Let all that you do be done with love.",
+      "reference": "1 Corinthians 16:14"
+    },
+    {
+      "text": "Do not be overcome by evil, but overcome evil with good.",
+      "reference": "Romans 12:21"
+    }
+  ]
+}

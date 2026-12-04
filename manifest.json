@@ -1,0 +1,11 @@
+{
+  "name": "Daily Moriah",
+  "short_name": "Moriah",
+  "description": "Daily devotional reading, reflection, and prayer.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101010",
+  "theme_color": "#111111"
+}
