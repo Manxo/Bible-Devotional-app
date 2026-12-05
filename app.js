@@ -114,6 +114,10 @@ function render(dateString) {
   const thoughtButton = document.getElementById("thoughtReference"); thoughtButton.textContent = entry.foodForThought?.reference || ""; thoughtButton.dataset.ref = entry.foodForThought?.reference || "";
   const declarationCard = document.getElementById("declarationCard"); declarationCard.hidden = !entry.dailyDeclaration?.trim();
   document.getElementById("dailyDeclarationText").textContent = entry.dailyDeclaration || "";
+  // Bind the separate card actions to the selected date's devotional content.
+  document.getElementById("sharePrayer").onclick = () => shareDevotionalSection("Prayer", entry.prayer);
+  document.getElementById("shareThought").onclick = () => shareDevotionalSection("Food for thought", `${entry.foodForThought?.text || ""}${entry.foodForThought?.reference ? ` - ${entry.foodForThought.reference}` : ""}`);
+  document.getElementById("shareDeclaration").onclick = () => shareDevotionalSection("Daily Declaration", entry.dailyDeclaration || "");
 }
 // Load public Supabase readings and fall back to the last successful browser copy offline.
 async function loadDatabase() {
@@ -268,13 +272,23 @@ function shareDailyVerse() {
 }
 // Copy only the app URL from the fixed bottom navigation control.
 function shareAppLink() { return copyShareText(location.href, "App link"); }
-// Read the visible card's date, title, Bible text, and explanation blocks into plain text.
-function devotionalCardText() {
+// Add a stable app/date/topic header to devotional and section shares.
+function devotionalShareHeader() {
   const card = document.getElementById("reading");
-  const date = card.querySelector(".meta-row time")?.innerText.trim() || "";
-  const reference = card.querySelector(".reading-tag")?.innerText.replace(/^▤\s*/, "").trim() || "";
+  const dateValue = activeDevotional?.date || "";
+  const parsedDate = dateValue ? new Date(`${dateValue}T12:00:00`) : null;
+  const date = parsedDate && !Number.isNaN(parsedDate.getTime())
+    ? new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(parsedDate)
+    : card.querySelector(".meta-row time")?.innerText.trim() || dateValue;
   const title = card.querySelector("h1")?.innerText.trim() || "";
-  const passage = card.querySelector(".scripture")?.innerText.trim() || "";
+  return `**Daily Moriah**\n**Date:** ${date}\n**Topic/Title:** ${title}`;
+}
+// Read the visible passage and ordered explanation blocks into plain text.
+function devotionalReadingContent() {
+  const card = document.getElementById("reading");
+  const reference = card.querySelector(".reading-tag")?.innerText.replace(/^▤\s*/, "").trim() || "";
+  // Remove the legacy display prefix so the exported label is not duplicated.
+  const passage = (card.querySelector(".scripture")?.innerText.trim() || "").replace(/^Reading focus:\s*/i, "");
   const explanation = [...card.children].filter(element =>
     ["H2", "UL", "OL"].includes(element.tagName) ||
     (element.tagName === "P" && !element.classList.contains("eyebrow") && !element.classList.contains("scripture"))
@@ -283,12 +297,26 @@ function devotionalCardText() {
     if (element.tagName === "OL") return [...element.children].map((item, index) => `${index + 1}. ${item.innerText.trim()}`).join("\n");
     return element.innerText.trim();
   }).filter(Boolean);
-  return [date, title, reference, passage, ...explanation].filter(Boolean).join("\n\n");
+  return { reference, passage, explanation: explanation.join("\n\n") };
 }
-// Copy the complete devotional card, excluding the app URL and separate prayer cards.
+// Copy the full devotional in the requested order and without an app link.
 function shareDevotionalReading() {
   if (!activeDevotional) return showToast("There is no devotional reading to share");
-  return copyShareText(devotionalCardText(), "Devotional reading");
+  const content = devotionalReadingContent();
+  const sections = [
+    `${devotionalShareHeader()}\n**Bible passage reference:** ${content.reference}`,
+    `**Featured/Key Bible Verse:** ${content.passage}${content.reference ? ` - ${content.reference}` : ""}`,
+    `**Devotional Reading:**\n${content.explanation}`,
+    `**Prayer:**\n${activeDevotional.prayer || ""}`,
+    `**Food for thought:**\n${activeDevotional.foodForThought?.text || ""}${activeDevotional.foodForThought?.reference ? ` - ${activeDevotional.foodForThought.reference}` : ""}`,
+    activeDevotional.dailyDeclaration?.trim() ? `**Daily Declaration:**\n${activeDevotional.dailyDeclaration.trim()}` : "",
+  ];
+  return copyShareText(sections.filter(Boolean).join("\n\n"), "Devotional reading");
+}
+// Copy a single supporting card with the same date and topic context.
+function shareDevotionalSection(section, text) {
+  if (!activeDevotional) return showToast(`There is no ${section.toLowerCase()} to share`);
+  return copyShareText(`${devotionalShareHeader()}\n\n**${section}:**\n${text || ""}`, section);
 }
 // Read all text in the devotional, including bullets, the passage, prayer, and reflection.
 function readAllText() {

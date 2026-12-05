@@ -18,10 +18,10 @@
       <!-- JavaScript fills the reading from Supabase or the last locally cached response. -->
       <article class="devotional-card" id="reading" aria-live="polite"><p>Loading devotional…</p></article>
       <!-- Prayer and reflection verse are shown separately and included in read-aloud text. -->
-      <section class="prayer-card" id="prayerCard" hidden><div class="prayer-title"><span aria-hidden="true">♧</span><h2>Prayer</h2></div><p id="prayerText"></p><button class="listen-button" id="listenPrayer" type="button">▶ Listen to prayer</button></section>
-      <section class="prayer-card thought-card" id="thoughtCard" hidden><div class="prayer-title"><span aria-hidden="true">✦</span><h2>Food for thought</h2></div><p id="thoughtText"></p><button class="verse-reference bible-ref" id="thoughtReference" type="button"></button></section>
+      <section class="prayer-card" id="prayerCard" hidden><div class="prayer-title"><span aria-hidden="true">♧</span><h2>Prayer</h2><button class="section-share-button" id="sharePrayer" type="button">↗ Share</button></div><p id="prayerText"></p><button class="listen-button" id="listenPrayer" type="button">▶ Listen to prayer</button></section>
+      <section class="prayer-card thought-card" id="thoughtCard" hidden><div class="prayer-title"><span aria-hidden="true">✦</span><h2>Food for thought</h2><button class="section-share-button" id="shareThought" type="button">↗ Share</button></div><p id="thoughtText"></p><button class="verse-reference bible-ref" id="thoughtReference" type="button"></button></section>
       <!-- Display a declaration saved with this date's devotional record. -->
-      <section class="prayer-card declaration-card" id="declarationCard" hidden><div class="prayer-title"><span aria-hidden="true">✦</span><h2>Daily Declaration</h2></div><p id="dailyDeclarationText"></p></section>
+      <section class="prayer-card declaration-card" id="declarationCard" hidden><div class="prayer-title"><span aria-hidden="true">✦</span><h2>Daily Declaration</h2><button class="section-share-button" id="shareDeclaration" type="button">↗ Share</button></div><p id="dailyDeclarationText"></p></section>
     </main>
     <!-- Credit the app developer and state the copyright on the reader page. -->
     <footer class="app-footer"><p>Developed by Yahaya Danladi Yusuf</p><p>© <span id="copyrightYear">2026</span> Yahaya Danladi Yusuf. All rights reserved.</p></footer>
@@ -58,7 +58,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
   <!-- Version the application script so browsers replace older cached reader and settings code. -->
-  <script src="supabase-config.js"></script><script src="supabase-client.js"></script><script src="app.js?v=22"></script>
+  <script src="supabase-config.js"></script><script src="supabase-client.js"></script><script src="app.js?v=24"></script>
 </body>
 </html>
 

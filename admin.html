@@ -36,7 +36,7 @@
         <label for="entryTitle">Title</label><input id="entryTitle" name="title" type="text" maxlength="140" required>
         <label for="passageReference">Bible passage reference</label><input id="passageReference" name="passageReference" type="text" placeholder="1 Kings 18:30-46" required>
         <p class="help-text">The in-app Bible reader uses the complete offline World English Bible (WEB).</p>
-        <label for="passageText">Bible text for the reading</label><textarea id="passageText" name="passageText" rows="4" required placeholder="Paste the Bible passage text for this reading."></textarea>
+        <label for="passageText">Featured/Key Bible Verse</label><textarea id="passageText" name="passageText" rows="4" required placeholder="Enter the featured or key Bible verse for this reading."></textarea>
         <!-- Each devotional block keeps its type and order when saved to Supabase. -->
         <div class="blocks-header"><div><label>Devotional reading and explanation</label><p class="help-text">Use the up and down arrows on a block to change its place. This works for paragraphs, headings, and lists. Insert local Bible references into a paragraph or list item.</p></div><div class="block-actions"><button type="button" class="secondary-button add-block" data-type="paragraph">＋ Paragraph</button><button type="button" class="secondary-button add-block" data-type="heading">＋ Heading</button><button type="button" class="secondary-button add-block" data-type="bullets">＋ Bullets</button><button type="button" class="secondary-button add-block" data-type="numbered">＋ Numbered</button></div></div>
         <div id="blocksEditor" class="blocks-editor"></div>
