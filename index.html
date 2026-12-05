@@ -20,7 +20,11 @@
       <!-- Prayer and reflection verse are shown separately and included in read-aloud text. -->
       <section class="prayer-card" id="prayerCard" hidden><div class="prayer-title"><span aria-hidden="true">♧</span><h2>Prayer</h2></div><p id="prayerText"></p><button class="listen-button" id="listenPrayer" type="button">▶ Listen to prayer</button></section>
       <section class="prayer-card thought-card" id="thoughtCard" hidden><div class="prayer-title"><span aria-hidden="true">✦</span><h2>Food for thought</h2></div><p id="thoughtText"></p><button class="verse-reference bible-ref" id="thoughtReference" type="button"></button></section>
+      <!-- Display a declaration saved with this date's devotional record. -->
+      <section class="prayer-card declaration-card" id="declarationCard" hidden><div class="prayer-title"><span aria-hidden="true">✦</span><h2>Daily Declaration</h2></div><p id="dailyDeclarationText"></p></section>
     </main>
+    <!-- Credit the app developer and state the copyright on the reader page. -->
+    <footer class="app-footer"><p>Developed by Yahaya Danladi Yusuf</p><p>© <span id="copyrightYear">2026</span> Yahaya Danladi Yusuf. All rights reserved.</p></footer>
     <!-- Fixed controls remain thumb-friendly on small screens. -->
     <nav class="bottom-nav" aria-label="Reading controls"><button class="nav-button" id="appShare" type="button" aria-label="Share a link to this app" title="Share app link">↗</button><button class="nav-button" id="playAudio" type="button" aria-label="Read all devotional text aloud" title="Listen">▷</button><span class="version" id="navVersion">WEB</span><button class="nav-button" id="bibleLink" type="button" aria-label="Open this Bible passage" title="Read Bible passage">▱</button><button class="nav-button" id="stopAudio" type="button" aria-label="Stop reading aloud" title="Stop">■</button></nav>
     <!-- Present a Bible-app-style reading screen over the devotional page. -->
@@ -54,7 +58,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
   <!-- Version the application script so browsers replace older cached reader and settings code. -->
-  <script src="supabase-config.js"></script><script src="supabase-client.js"></script><script src="app.js?v=21"></script>
+  <script src="supabase-config.js"></script><script src="supabase-client.js"></script><script src="app.js?v=22"></script>
 </body>
 </html>
 

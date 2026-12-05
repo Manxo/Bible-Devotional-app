@@ -1,7 +1,7 @@
 // Cache the static app shell and complete bundled Bible files for offline use.
-const CACHE_NAME = "daily-moriah-v26";
+const CACHE_NAME = "daily-moriah-v27";
 const APP_FILES = [
-  "./", "./index.html", "./styles.css", "./app.js?v=21", "./admin.html", "./admin.css", "./admin.js",
+  "./", "./index.html", "./styles.css", "./app.js?v=22", "./admin.html", "./admin.css", "./admin.js",
   "./supabase-config.js", "./supabase-client.js", "./manifest.json", "./data/bible.json", "./data/asv.json",
   "./data/bsb.json", "./data/msb.json", "./data/kjv.json", "./data/net.json", "./data/easy.json",
   "./data/isv.json", "./data/asvbt.json", "./data/bbe.json", "./data/mlv.json", "./data/great.json",

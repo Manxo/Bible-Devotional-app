@@ -19,10 +19,10 @@ Official references: [Supabase API keys](https://supabase.com/docs/guides/gettin
 
 ## 2. Create the tables and security policies
 
-1. Open `supabase/migrations/202612030001_initial_schema.sql` from this project.
-2. In the Supabase Dashboard, open **SQL Editor → New query**.
-3. Copy the full migration into the editor and run it.
-4. In **Table Editor**, confirm `devotionals`, `daily_verses`, and `admin_users` exist in the `public` schema.
+1. In the Supabase Dashboard, open **SQL Editor → New query**.
+2. For a new project, run `supabase/migrations/202612030001_initial_schema.sql` first to create the tables and policies.
+3. Run `supabase/migrations/202612050001_add_daily_declaration.sql` to add the declaration field. If the project already has the initial schema, run only this new migration.
+4. In **Table Editor**, confirm `devotionals`, `daily_verses`, and `admin_users` exist in the `public` schema, and that `devotionals.daily_declaration` exists.
 5. Confirm RLS is enabled on all three tables.
 
 The migration allows readers to select devotional and fallback verse rows. Only authenticated admins can insert, update, or delete devotional rows. Admin membership rows are readable only by their own signed-in user; browser clients cannot edit the allow-list.
@@ -96,7 +96,7 @@ The old `data/devotionals.json` file is a reference snapshot, not the live datab
 
 1. Review its dates and content; decide which readings are approved.
 2. Open the live `/admin.html` page and sign in with an allow-listed Supabase admin account.
-3. Add approved readings with the date, title, Bible reference/text, explanation blocks, prayer, and food-for-thought verse.
+3. Add approved readings with the date, title, Bible reference/text, explanation blocks, prayer, food-for-thought verse, and daily declaration.
 4. Select each date in the public app and confirm it displays correctly.
 
 Bible JSON files are independent of devotional records and remain local/offline.

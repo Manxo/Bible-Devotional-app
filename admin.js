@@ -76,6 +76,7 @@ function loadEntry(entry) {
   document.getElementById("entryDate").value = entry.date; document.getElementById("entryTitle").value = entry.title;
   document.getElementById("passageReference").value = entry.passageReference; document.getElementById("passageText").value = entry.passageText;
   document.getElementById("prayer").value = entry.prayer; document.getElementById("thoughtText").value = entry.foodForThought?.text || ""; document.getElementById("thoughtReference").value = entry.foodForThought?.reference || "";
+  document.getElementById("dailyDeclaration").value = entry.dailyDeclaration || "";
   (entry.blocks || []).forEach(block => addBlock(block.type, block.items || block.text));
   pendingLocalPassages = (entry.localPassages || []).map(item => ({ ...item })); renderLocalPassages(); refreshPicker(entry.date);
 }
@@ -125,7 +126,7 @@ function collectEntry() {
     if (type === "bullets" || type === "numbered") return { type, items: card.querySelector("[data-field='items']").value.split("\n").map(item => item.trim()).filter(Boolean) };
     return { type, text: card.querySelector("[data-field='text']").value.trim() };
   }).filter(block => block.type === "bullets" || block.type === "numbered" ? block.items.length : block.text);
-  return { date: document.getElementById("entryDate").value, title: document.getElementById("entryTitle").value.trim(), passageReference: document.getElementById("passageReference").value.trim(), passageVersion: "WEB", passageText: document.getElementById("passageText").value.trim(), blocks, localPassages: pendingLocalPassages, prayer: document.getElementById("prayer").value.trim(), foodForThought: { text: document.getElementById("thoughtText").value.trim(), reference: document.getElementById("thoughtReference").value.trim(), version: "WEB" } };
+  return { date: document.getElementById("entryDate").value, title: document.getElementById("entryTitle").value.trim(), passageReference: document.getElementById("passageReference").value.trim(), passageVersion: "WEB", passageText: document.getElementById("passageText").value.trim(), blocks, localPassages: pendingLocalPassages, prayer: document.getElementById("prayer").value.trim(), foodForThought: { text: document.getElementById("thoughtText").value.trim(), reference: document.getElementById("thoughtReference").value.trim(), version: "WEB" }, dailyDeclaration: document.getElementById("dailyDeclaration").value.trim() };
 }
 // Wire content block buttons to add the matching editable block.
 document.querySelectorAll(".add-block").forEach(button => button.addEventListener("click", () => addBlock(button.dataset.type)));

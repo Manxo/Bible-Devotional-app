@@ -28,6 +28,7 @@ The production app is static: **GitHub Pages serves the files, and the browser t
 | `service-worker.js` | App and Bible offline caching within the site folder. |
 | `manifest.json` | Installable app name, colors, and relative start path. |
 | `icons/` | 180, 192, and 512 pixel app icons for iOS and Android install surfaces. |
+| `supabase/migrations/202612050001_add_daily_declaration.sql` | Adds the declaration field to devotional records. |
 | `data/*.json` | Complete Bible files used by the local Bible reader. |
 | `data/BIBLE-LICENSE.md` | Notes about included Bible text resources and attribution. |
 | `data/devotionals.json` | Old JSON data snapshot for reference only; not the live database. |
@@ -67,7 +68,7 @@ Admin Auth sessions live in that browser's local storage. Use a trusted admin de
 
 ## Devotional record shape
 
-Each row in `public.devotionals` has a unique `reading_date`. Saving for a date that already exists replaces that date's row. The explanation is an ordered JSON array called `blocks` with `paragraph`, `heading`, `bullets`, and `numbered` types. Admins can move any block up or down in the editor; the order shown there is saved and displayed to readers. The row also holds the passage, local passage references, prayer, and food-for-thought verse.
+Each row in `public.devotionals` has a unique `reading_date`. Saving for a date that already exists replaces that date's row. The explanation is an ordered JSON array called `blocks` with `paragraph`, `heading`, `bullets`, and `numbered` types. Admins can move any block up or down in the editor; the order shown there is saved and displayed to readers. The row also holds the passage, local passage references, prayer, food-for-thought verse, and daily declaration.
 
 Admin-authored text is escaped before display. Inline Bible references use the `[[Book chapter:verse]]` format created by the editor.
 

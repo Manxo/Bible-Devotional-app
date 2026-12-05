@@ -54,11 +54,11 @@
   }
   // Convert database rows into the camelCase record format already used by the app.
   function fromDatabase(row) {
-    return { id: row.reading_date, date: row.reading_date, title: row.title, passageReference: row.passage_reference, passageVersion: row.passage_version, passageText: row.passage_text, blocks: row.blocks || [], localPassages: row.local_passages || [], prayer: row.prayer, foodForThought: row.food_for_thought || {} };
+    return { id: row.reading_date, date: row.reading_date, title: row.title, passageReference: row.passage_reference, passageVersion: row.passage_version, passageText: row.passage_text, blocks: row.blocks || [], localPassages: row.local_passages || [], prayer: row.prayer, foodForThought: row.food_for_thought || {}, dailyDeclaration: row.daily_declaration || "" };
   }
   // Convert an admin form record into the public.devotionals table shape.
   function toDatabase(item) {
-    return { reading_date: item.date, title: item.title.trim(), passage_reference: item.passageReference.trim(), passage_version: item.passageVersion || "WEB", passage_text: item.passageText, blocks: item.blocks || [], local_passages: item.localPassages || [], prayer: item.prayer, food_for_thought: item.foodForThought || {} };
+    return { reading_date: item.date, title: item.title.trim(), passage_reference: item.passageReference.trim(), passage_version: item.passageVersion || "WEB", passage_text: item.passageText, blocks: item.blocks || [], local_passages: item.localPassages || [], prayer: item.prayer, food_for_thought: item.foodForThought || {}, daily_declaration: item.dailyDeclaration || "" };
   }
   // Load public readings and fallback verses directly from the Supabase REST API.
   async function loadReadings() {
@@ -105,6 +105,7 @@
     if (!item.title?.trim() || !item.passageReference?.trim() || !item.passageText?.trim()) return "Title, Bible passage reference, and passage text are required.";
     if (!Array.isArray(item.blocks) || item.blocks.some(block => !blockTypes.includes(block.type) || (["bullets", "numbered"].includes(block.type) ? !Array.isArray(block.items) : !block.text?.trim()))) return "Check the devotional text blocks.";
     if (!item.prayer?.trim() || !item.foodForThought?.text?.trim() || !item.foodForThought?.reference?.trim()) return "Prayer and food-for-thought verse are required.";
+    if (!item.dailyDeclaration?.trim()) return "A daily declaration is required.";
     return "";
   }
   // Save one devotional with the admin token; RLS is the final permission check.

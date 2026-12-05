@@ -44,6 +44,8 @@
         <fieldset class="local-passage-fields"><legend>Add a Bible reference in Text</legend><p class="help-text">Select a paragraph or list item, enter a reference, and insert it. The reference opens in the complete offline WEB Bible.</p><label for="inlineReference">Bible passage reference</label><input id="inlineReference" type="text" placeholder="Romans 12:21"><button type="button" class="secondary-button" id="addInlinePassage">Add reference and insert link</button><div id="localPassageList" class="local-passage-list"></div></fieldset>
         <label for="prayer">Prayer</label><textarea id="prayer" name="prayer" rows="3" required></textarea>
         <fieldset class="thought-fields"><legend>Food for thought verse</legend><label for="thoughtText">Verse text</label><textarea id="thoughtText" rows="2" required></textarea><label for="thoughtReference">Reference</label><input id="thoughtReference" type="text" placeholder="Psalm 46:10" required></fieldset>
+        <!-- Store the daily declaration text with the same devotional record. -->
+        <label for="dailyDeclaration">Daily declaration</label><textarea id="dailyDeclaration" name="dailyDeclaration" rows="3" placeholder="Write the daily declaration for this reading." required></textarea>
         <div class="form-actions"><button class="primary-button" type="submit">Save reading</button><button class="secondary-button" id="resetForm" type="button">Clear form</button></div>
         <p class="save-status" id="saveStatus" role="status" aria-live="polite"></p>
       </form>

@@ -20,6 +20,8 @@ button,a { color:inherit; } button { font:inherit; cursor:pointer; }
 .bible-ref { border:0; background:transparent; color:var(--accent); cursor:pointer; font:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
 .share-reading-button { display:block; margin:-8px 0 20px auto; padding:7px 10px; border:1px solid var(--line); border-radius:999px; background:var(--surface-raised); color:var(--muted); font-size:.78rem; }
 .share-reading-button:hover { color:var(--accent); border-color:var(--accent); }
+.app-footer { width:min(100% - 28px,680px); margin:0 auto 28px; padding:4px 12px 20px; color:var(--muted); text-align:center; font-size:.75rem; line-height:1.5; }
+.app-footer p { margin:3px 0; }
 button.verse-reference { width:100%; padding:0; }.inline-bible-ref { padding:0 2px; font-weight:700; }
 /* Dim the page behind the Bible dialog and keep its passage readable on phones. */
 .bible-dialog { width:min(92vw,620px); max-height:min(82vh,760px); padding:clamp(20px,5vw,32px); border:1px solid var(--line); border-radius:18px; background:var(--surface); color:var(--text); box-shadow:0 24px 90px #0008; }

@@ -101,7 +101,7 @@ function render(dateString) {
   const reading = document.getElementById("reading");
   if (!entry) {
     reading.innerHTML = `<div class="meta-row"><time>${escapeHtml(formattedDate)}</time></div><p class="eyebrow">Daily devotional</p><h1>No reading for this date</h1><p>Choose another date or ask an admin to add a devotional for this day.</p>`;
-    document.getElementById("prayerCard").hidden = true; document.getElementById("thoughtCard").hidden = true; return;
+    document.getElementById("prayerCard").hidden = true; document.getElementById("thoughtCard").hidden = true; document.getElementById("declarationCard").hidden = true; return;
   }
   const blocks = entry.blocks.map(renderBlock).join("");
   reading.innerHTML = `<div class="meta-row"><time datetime="${escapeHtml(entry.date)}">${escapeHtml(formattedDate)}</time><button type="button" class="reading-tag bible-ref" data-ref="${escapeHtml(entry.passageReference)}">▤ &nbsp;${escapeHtml(entry.passageReference)} · ${escapeHtml(version)}</button></div><p class="eyebrow">Today’s devotional</p><h1>${escapeHtml(entry.title)}</h1><p class="scripture">${renderLinkedText(entry.passageText)}</p><button type="button" class="share-reading-button" aria-label="Share the full devotional reading">↗ Share full devotional reading</button>${blocks}`;
@@ -112,6 +112,8 @@ function render(dateString) {
   const thoughtCard = document.getElementById("thoughtCard"); thoughtCard.hidden = !entry.foodForThought;
   document.getElementById("thoughtText").textContent = entry.foodForThought?.text || "";
   const thoughtButton = document.getElementById("thoughtReference"); thoughtButton.textContent = entry.foodForThought?.reference || ""; thoughtButton.dataset.ref = entry.foodForThought?.reference || "";
+  const declarationCard = document.getElementById("declarationCard"); declarationCard.hidden = !entry.dailyDeclaration?.trim();
+  document.getElementById("dailyDeclarationText").textContent = entry.dailyDeclaration || "";
 }
 // Load public Supabase readings and fall back to the last successful browser copy offline.
 async function loadDatabase() {
@@ -292,7 +294,7 @@ function shareDevotionalReading() {
 function readAllText() {
   if (!("speechSynthesis" in window)) return showToast("Audio reading is not available in this browser");
   if (!activeDevotional) return showToast("There is no devotional for this date");
-  const fullText = [activeDevotional.passageReference, activeDevotional.passageText, activeDevotional.title, ...activeDevotional.blocks.flatMap(block => block.type === "bullets" || block.type === "numbered" ? block.items : [block.text]), activeDevotional.prayer, activeDevotional.foodForThought?.text, activeDevotional.foodForThought?.reference].filter(Boolean).join(". ");
+  const fullText = [activeDevotional.passageReference, activeDevotional.passageText, activeDevotional.title, ...activeDevotional.blocks.flatMap(block => block.type === "bullets" || block.type === "numbered" ? block.items : [block.text]), activeDevotional.prayer, activeDevotional.foodForThought?.text, activeDevotional.foodForThought?.reference, activeDevotional.dailyDeclaration].filter(Boolean).join(". ");
   window.speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(fullText); utterance.rate = 0.92; window.speechSynthesis.speak(utterance); showToast("Reading the full devotional aloud");
 }
 // Apply the saved theme and keep the settings pop-up's description and control current.
@@ -374,6 +376,8 @@ const savedTheme = localStorage.getItem("daily-fountain-theme") || (matchMedia("
 const savedBibleVersion = localStorage.getItem("daily-fountain-version");
 document.getElementById("versionSelect").value = BIBLE_VERSIONS.includes(savedBibleVersion) ? savedBibleVersion : "WEB";
 document.getElementById("readerVersion").value = document.getElementById("versionSelect").value;
+// Keep the visible copyright year current without requiring a yearly HTML edit.
+document.getElementById("copyrightYear").textContent = String(new Date().getFullYear());
 if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register(new URL("service-worker.js", document.baseURI)).then(registration => registration.update()).catch(() => {}));
 selectedDate = localDateString();
 loadDatabase();
